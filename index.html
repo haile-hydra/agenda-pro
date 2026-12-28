@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgendaPro — Reserva tu cita</title>
+<meta name="description" content="Demo de agendamento para barberías, clínicas y centros de estética con confirmación por WhatsApp y Telegram.">
+<style>
+:root{--bg:#0e0e11;--surface:#17171c;--surface2:#1f1f26;--text:#f4f1ea;--muted:#a8a29a;--accent:#c9a227;--accent-text:#141005;--border:#2c2c35;--radius:14px;--font:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--hero-align:left}
+body[data-layout="clean"]{--bg:#f4f7f7;--surface:#ffffff;--surface2:#eaf2f1;--text:#14312f;--muted:#5c7370;--accent:#0e7c74;--accent-text:#ffffff;--border:#d5e3e1;--radius:18px;--font:var(--sans)}
+body[data-layout="editorial"]{--bg:#faf3ec;--surface:#fffaf4;--surface2:#f3e4d4;--text:#33231a;--muted:#8a6f5f;--accent:#b4552d;--accent-text:#fff7ef;--border:#e6d2bf;--radius:4px;--font:'Playfair Display',Georgia,serif;--hero-align:center}
+body[data-layout="neon"]{--bg:#07031a;--surface:#120a2e;--surface2:#1b1145;--text:#eef6ff;--muted:#9db4d8;--accent:#00e5ff;--accent-text:#02141a;--border:#33247a;--radius:10px;--font:'Segoe UI',system-ui,sans-serif}
+body[data-layout="app"]{--bg:#eef0f6;--surface:#ffffff;--surface2:#e6e9f5;--text:#171a2e;--muted:#5d637e;--accent:#4f46e5;--accent-text:#ffffff;--border:#d8dcf0;--radius:22px;--font:var(--sans)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;transition:background .3s,color .3s}
+body[data-layout="neon"]{background:radial-gradient(900px 500px at 80% -10%,#2a0a5e 0,transparent 60%),radial-gradient(700px 400px at 0 110%,#003a4d 0,transparent 55%),var(--bg)}
+header{padding:20px;max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-family:var(--font);font-size:1.7rem;letter-spacing:.02em}
+.brand small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.switchers{display:grid;gap:14px;max-width:1080px;margin:auto;padding:0 20px}
+.switcher{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.switcher>span{flex:0 0 92px;background:none;border:0;box-shadow:none;padding:0;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);-webkit-user-select:none;user-select:none}
+@media(max-width:640px){.switcher{gap:8px}.switcher>span{flex:1 0 100%;margin-bottom:2px}}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:700}
+main{max-width:1080px;margin:auto;padding:0 20px 60px}
+.hero{padding:34px 0 10px;text-align:var(--hero-align)}
+.hero h1{font-family:var(--font);font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:620px;font-size:1.05rem}
+body[data-layout="editorial"] .hero p{margin-inline:auto}
+body[data-layout="clean"] .hero{background:var(--surface2);border-radius:var(--radius);padding:34px;margin-top:10px}
+body[data-layout="neon"] .hero h1{text-shadow:0 0 18px rgba(0,229,255,.55),0 0 42px rgba(255,0,200,.35);text-transform:uppercase;letter-spacing:.01em}
+body[data-layout="app"] main{max-width:760px}
+body[data-layout="app"] .hero{padding-top:18px}
+body[data-layout="app"] .hero h1{font-size:clamp(1.7rem,6vw,2.4rem)}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start;margin-top:26px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+body[data-layout="app"] .grid{grid-template-columns:1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+body[data-layout="neon"] .card{box-shadow:0 0 0 1px rgba(0,229,255,.12),0 12px 40px rgba(0,0,0,.45)}
+body[data-layout="app"] .card{box-shadow:0 10px 30px rgba(23,26,46,.08);border:0}
+.card h2{font-family:var(--font);margin:0 0 4px;font-size:1.35rem}
+.step{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:700;margin-bottom:10px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.option{text-align:left;border-radius:var(--radius);padding:14px;height:100%}
+.option strong{display:block}
+.option span{color:var(--muted);font-size:.88rem}
+.option[aria-pressed="true"] span{color:inherit;opacity:.85}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slots button{border-radius:10px;padding:10px 4px}
+.slots button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-weight:600;margin-top:14px}
+input,select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.summary{background:var(--surface2);border-radius:var(--radius);padding:16px;margin-top:20px}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:600;text-align:right}
+.cta{width:100%;margin-top:18px;padding:15px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:1.02rem}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.confirm{display:none;margin-top:16px;gap:10px;flex-wrap:wrap}
+.confirm a{flex:1;min-width:180px;text-align:center;text-decoration:none;padding:13px;border-radius:999px;font-weight:700}
+.wa{background:#25d366;color:#062b16}
+.tg{background:#229ed9;color:#fff}
+.msg{min-height:1.4em;margin-top:12px;color:var(--accent);font-weight:600}
+.owner-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.owner-list li{background:var(--surface2);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.owner-list small{color:var(--muted);display:block}
+.owner-list button{padding:6px 12px;font-size:.85rem}
+.empty{color:var(--muted)}
+footer{max-width:1080px;margin:auto;padding:0 20px 36px;color:var(--muted);font-size:.88rem}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.catalog article{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.catalog h3{font-family:var(--font);margin:0 0 6px}
+.catalog p{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/*IDENTIDAD-HH*/
+.brand{display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(145deg,#f59e0b,#ec4899);box-shadow:0 8px 20px #ec489955,inset 0 -8px 0 #0003}
+button,.cta,.wa,.tg{min-height:52px}
+</style>
+</head>
+<body data-layout="premium">
+<header>
+  <div class="brand">AgendaPro<small id="bizTag">Barbería · Madrid</small></div>
+</header>
+<div class="switchers">
+  <div class="switcher" role="group" aria-label="Tipo de negocio">
+    <span>Negocio</span>
+    <button type="button" data-biz-btn="barberia" aria-pressed="true">Barbería</button>
+    <button type="button" data-biz-btn="clinica" aria-pressed="false">Clínica</button>
+    <button type="button" data-biz-btn="estetica" aria-pressed="false">Estética</button>
+  </div>
+  <div class="switcher" role="group" aria-label="Diseño">
+    <span>Diseño</span>
+    <button type="button" data-layout-btn="premium" aria-pressed="true">Premium</button>
+    <button type="button" data-layout-btn="clean" aria-pressed="false">Clean</button>
+    <button type="button" data-layout-btn="editorial" aria-pressed="false">Editorial</button>
+    <button type="button" data-layout-btn="neon" aria-pressed="false">Neón</button>
+    <button type="button" data-layout-btn="app" aria-pressed="false">App móvil</button>
+  </div>
+</div>
+<main>
+  <section class="hero">
+    <h1 id="heroTitle">Tu corte, a tu hora. Sin llamadas, sin esperas.</h1>
+    <p>Elige servicio, profesional y horario. Confirmas por WhatsApp o Telegram en un toque y el negocio recibe tu reserva al instante.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="bookTitle">
+      <span class="step">Reserva en 1 minuto</span>
+      <h2 id="bookTitle">Pide tu cita</h2>
+      <form id="bookingForm" novalidate>
+        <fieldset><legend>1 · Servicio</legend><div class="options" id="services"></div></fieldset>
+        <fieldset><legend>2 · Profesional</legend><div class="options" id="pros"></div></fieldset>
+        <fieldset><legend>3 · Día y hora</legend>
+          <label for="date">Fecha <input type="date" id="date" required></label>
+          <div class="slots" id="slots" style="margin-top:12px" role="group" aria-label="Horarios disponibles"></div>
+        </fieldset>
+        <fieldset><legend>4 · Tus datos</legend>
+          <label for="name">Nombre <input id="name" autocomplete="name" placeholder="Ej.: Lucía García" required></label>
+          <label for="phone">Teléfono (WhatsApp) <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej.: 612 345 678" required></label>
+        </fieldset>
+        <div class="summary" aria-live="polite"><dl>
+          <dt>Servicio</dt><dd id="sumService">—</dd>
+          <dt>Profesional</dt><dd id="sumPro">—</dd>
+          <dt>Cuándo</dt><dd id="sumWhen">—</dd>
+          <dt>Precio</dt><dd id="sumPrice">—</dd>
+        </dl></div>
+        <button class="cta" id="bookBtn" type="submit" disabled>Confirmar reserva</button>
+        <div class="confirm" id="confirmBox">
+          <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+          <a class="tg" id="tgLink" href="#" target="_blank" rel="noopener">Enviar por Telegram</a>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </section>
+
+    <aside class="card" aria-labelledby="ownerTitle">
+      <span class="step">Vista del dueño</span>
+      <h2 id="ownerTitle">Próximas citas</h2>
+      <p class="empty" id="ownerHint">Las reservas hechas en esta demo aparecen aquí (se guardan en este navegador).</p>
+      <ul class="owner-list" id="ownerList"></ul>
+    </aside>
+  </div>
+
+  <section aria-labelledby="catTitle" style="margin-top:44px">
+    <span class="step">Catálogo de diseños</span>
+    <h2 id="catTitle" style="font-family:var(--font);font-size:1.8rem;margin:4px 0 0">Un núcleo, cinco caras y tres negocios. El cliente elige.</h2>
+    <div class="catalog">
+      <article><h3>Premium</h3><p>Oscuro, dorado y directo. Para marcas que venden imagen.</p><button type="button" data-layout-btn="premium">Ver este diseño</button></article>
+      <article><h3>Clean</h3><p>Claro, sanitario y tranquilo. Para salud y confianza.</p><button type="button" data-layout-btn="clean">Ver este diseño</button></article>
+      <article><h3>Editorial</h3><p>Cálido y de revista. Para belleza y bienestar.</p><button type="button" data-layout-btn="editorial">Ver este diseño</button></article>
+      <article><h3>Neón</h3><p>Cyberpunk con brillo. Para estudios jóvenes y gaming.</p><button type="button" data-layout-btn="neon">Ver este diseño</button></article>
+      <article><h3>App móvil</h3><p>Compacto tipo app, pensado para reservar desde el móvil.</p><button type="button" data-layout-btn="app">Ver este diseño</button></article>
+    </div>
+  </section>
+</main>
+<footer>Demo AgendaPro · Haile Hydra — número de WhatsApp de demostración; en producción se usa el número real del negocio. Cerrado los domingos. Sin registro y sin pago en la demo.</footer>
+
+<script>
+"use strict";
+/* Tipos de negocio: servicios y profesionales propios de cada uno. */
+const BIZ = {
+  barberia:{tag:"Barbería · Madrid",label:"Barbería",title:"Tu corte, a tu hora. Sin llamadas, sin esperas.",
+    services:[["Corte clásico",30,15],["Corte + barba",45,22],["Arreglo de barba",20,12],["Color / mechas",60,35]],
+    pros:["Marco","Diego","Sin preferencia"]},
+  clinica:{tag:"Clínica · Madrid",label:"Clínica",title:"Tu cita de salud, reservada en un minuto.",
+    services:[["Primera visita",45,40],["Revisión",30,30],["Fisioterapia",50,45],["Limpieza facial médica",60,55]],
+    pros:["Dra. Ruiz","Dr. Sanz","Sin preferencia"]},
+  estetica:{tag:"Estética · Madrid",label:"Estética",title:"Belleza con calma, a la hora que elijas.",
+    services:[["Manicura completa",45,25],["Tratamiento facial",60,48],["Depilación láser",30,35],["Masaje relajante",60,42]],
+    pros:["Valeria","Carmen","Sin preferencia"]}
+};
+const LAYOUTS = ["premium","clean","editorial","neon","app"];
+const BIZ_PHONE = "34600000000"; // demo number, replace per client
+const KEY = "agendapro_citas_v2";
+const OLD_KEY = "agendapro_citas_v1";
+const OPEN_MIN = 9*60, CLOSE_MIN = 20*60, LUNCH_START = 13*60, LUNCH_END = 14*60, STEP = 30;
+const state = {layout:"premium",biz:"barberia",service:null,pro:null,date:"",time:""};
+const $ = id => document.getElementById(id);
+
+/* --- Lógica pura (testeable sin DOM) --- */
+const toMin = t => { const [h,m]=String(t).split(":").map(Number); return h*60+m; };
+const toTime = min => String(Math.floor(min/60)).padStart(2,"0")+":"+String(min%60).padStart(2,"0");
+const overlaps = (aStart,aDur,bStart,bDur) => aStart < bStart+bDur && bStart < aStart+aDur;
+const crossesLunch = (start,dur) => overlaps(start,dur,LUNCH_START,LUNCH_END-LUNCH_START);
+const fitsHours = (start,dur) => start>=OPEN_MIN && start+dur<=CLOSE_MIN && !crossesLunch(start,dur);
+const samePro = (a,b) => a==="Sin preferencia" || b==="Sin preferencia" || a===b;
+function slotTaken(citas, biz, pro, date, start, dur){
+  return citas.some(c=>c.biz===biz && c.date===date && samePro(c.pro,pro) &&
+    overlaps(start,dur,toMin(c.time),c.duration||30));
+}
+function validPhone(v){ const d=String(v).replace(/\D/g,""); return d.length>=9 && d.length<=15; }
+function isSunday(iso){ return new Date(iso+"T12:00:00").getDay()===0; }
+function todayISO(now){ const d=now||new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function migrate(old){
+  const map={premium:"barberia",clean:"clinica",editorial:"estetica"};
+  return (Array.isArray(old)?old:[]).map(c=>({
+    id:c.id, biz:c.biz||map[c.layout]||"barberia", service:c.service, duration:c.duration||30,
+    pro:c.pro, date:c.date, time:c.time, name:c.name, phone:c.phone
+  })).filter(c=>c.date&&c.time&&c.service);
+}
+if (typeof window!=="undefined") window.AgendaPro={overlaps,crossesLunch,fitsHours,slotTaken,validPhone,isSunday,todayISO,migrate,toMin,toTime,BIZ,LAYOUTS};
+
+/* --- Persistencia --- */
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw) return migrate(JSON.parse(raw));
+    const old=localStorage.getItem(OLD_KEY);
+    if(old){ const list=migrate(JSON.parse(old)); save(list); return list; }
+    return [];
+  }catch{ return []; }
+}
+function save(list){
+  try{ localStorage.setItem(KEY,JSON.stringify(list)); return true; }
+  catch{ return false; }
+}
+const fmtDate = iso => new Date(iso+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+
+function optionBtn(label, sub, pressed, onClick){
+  const b=document.createElement("button"); b.type="button"; b.className="option";
+  b.setAttribute("aria-pressed", String(pressed));
+  b.innerHTML = "<strong></strong><span></span>";
+  b.querySelector("strong").textContent = label;
+  b.querySelector("span").textContent = sub;
+  b.addEventListener("click", onClick);
+  return b;
+}
+function renderOptions(){
+  const cfg = BIZ[state.biz];
+  $("bizTag").textContent = cfg.tag;
+  $("heroTitle").textContent = cfg.title;
+  const sBox=$("services"); sBox.innerHTML="";
+  cfg.services.forEach(([name,min,price])=>{
+    sBox.appendChild(optionBtn(name, min+" min · "+price+" €",
+      !!(state.service && state.service.name===name),
+      ()=>{ state.service={name,min,price}; state.time=""; clearConfirm(); renderOptions(); renderSlots(); renderSummary(); }));
+  });
+  const pBox=$("pros"); pBox.innerHTML="";
+  cfg.pros.forEach(name=>{
+    pBox.appendChild(optionBtn(name, name==="Sin preferencia" ? "Primero disponible" : "Profesional",
+      state.pro===name,
+      ()=>{ state.pro=name; state.time=""; clearConfirm(); renderOptions(); renderSlots(); renderSummary(); }));
+  });
+}
+function renderSlots(){
+  const box=$("slots"); box.innerHTML="";
+  if(!state.date){ box.innerHTML='<span class="empty">Elige primero una fecha.</span>'; return; }
+  if(state.date<todayISO()){ box.innerHTML='<span class="empty">Esa fecha ya pasó. Elige un día futuro.</span>'; return; }
+  if(isSunday(state.date)){ box.innerHTML='<span class="empty">Cerrado los domingos. Elige otro día.</span>'; return; }
+  const dur = state.service ? state.service.min : STEP;
+  const citas = load();
+  const now = new Date();
+  const nowMin = now.getHours()*60+now.getMinutes();
+  let any=false;
+  for(let start=OPEN_MIN; start+STEP<=CLOSE_MIN; start+=STEP){
+    if(start>=LUNCH_START && start<LUNCH_END) continue;
+    const t=toTime(start);
+    const past = state.date===todayISO() && start<=nowMin;
+    const taken = state.pro ? slotTaken(citas,state.biz,state.pro,state.date,start,dur) : false;
+    const fits = fitsHours(start,dur);
+    const b=document.createElement("button"); b.type="button"; b.textContent=t;
+    b.disabled = past || taken || !fits;
+    if(!b.disabled) any=true;
+    b.setAttribute("aria-pressed", String(state.time===t));
+    b.title = taken ? "Ocupado" : (!fits ? "No cabe antes del cierre o de la pausa" : "");
+    b.addEventListener("click", ()=>{ state.time=t; renderSlots(); renderSummary(); });
+    box.appendChild(b);
+  }
+  if(!any){
+    const p=document.createElement("span"); p.className="empty";
+    p.textContent="Sin huecos este día. Prueba otro día u otro profesional.";
+    box.appendChild(p);
+  }
+}
+function renderSummary(){
+  $("sumService").textContent = state.service ? state.service.name+" ("+state.service.min+" min)" : "—";
+  $("sumPro").textContent = state.pro || "—";
+  $("sumWhen").textContent = state.date && state.time ? fmtDate(state.date)+" · "+state.time : "—";
+  $("sumPrice").textContent = state.service ? state.service.price+" €" : "—";
+  const ok = state.service && state.pro && state.date && state.time &&
+    state.date>=todayISO() && !isSunday(state.date) &&
+    $("name").value.trim().length>=2 && validPhone($("phone").value);
+  $("bookBtn").disabled = !ok;
+}
+function renderOwner(){
+  const list = load().filter(c=>c.date>=todayISO()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const ul=$("ownerList"); ul.innerHTML="";
+  if(!list.length){ ul.innerHTML='<li class="empty">Sin citas todavía. Haz una reserva de prueba.</li>'; return; }
+  list.forEach(c=>{
+    const li=document.createElement("li");
+    const div=document.createElement("div");
+    div.innerHTML="<strong></strong><small></small>";
+    div.querySelector("strong").textContent =
+      (c.date===todayISO() ? "Hoy" : fmtDate(c.date))+" · "+c.time+" · "+c.service;
+    div.querySelector("small").textContent =
+      (BIZ[c.biz]?BIZ[c.biz].label:c.biz)+" · "+c.name+" · "+c.phone+" · "+c.pro;
+    const btn=document.createElement("button"); btn.type="button"; btn.textContent="Cancelar";
+    btn.addEventListener("click", ()=>{ save(load().filter(x=>x.id!==c.id)); renderOwner(); renderSlots(); renderSummary(); });
+    li.append(div, btn); ul.appendChild(li);
+  });
+}
+function clearConfirm(){ $("confirmBox").style.display="none"; $("msg").textContent=""; }
+function setLayout(layout){
+  if(!LAYOUTS.includes(layout)) return;
+  state.layout=layout;
+  document.body.dataset.layout=layout;
+  document.querySelectorAll("[data-layout-btn]").forEach(b=>
+    b.setAttribute("aria-pressed", String(b.dataset.layoutBtn===layout)));
+}
+function setBiz(biz){
+  if(!BIZ[biz]) return;
+  state.biz=biz; state.service=null; state.pro=null; state.time="";
+  document.querySelectorAll("[data-biz-btn]").forEach(b=>
+    b.setAttribute("aria-pressed", String(b.dataset.bizBtn===biz)));
+  clearConfirm();
+  renderOptions(); renderSlots(); renderSummary();
+}
+document.querySelectorAll("[data-layout-btn]").forEach(b=>
+  b.addEventListener("click", ()=>setLayout(b.dataset.layoutBtn)));
+document.querySelectorAll("[data-biz-btn]").forEach(b=>
+  b.addEventListener("click", ()=>setBiz(b.dataset.bizBtn)));
+$("date").min = todayISO(); $("date").value = todayISO(); state.date = todayISO();
+$("date").addEventListener("change", e=>{ state.date=e.target.value; state.time=""; clearConfirm(); renderSlots(); renderSummary(); });
+["name","phone"].forEach(id=>$(id).addEventListener("input", ()=>{ clearConfirm(); renderSummary(); }));
+
+$("bookingForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  if(!state.service || !state.pro || !state.date || !state.time) return;
+  const start=toMin(state.time), dur=state.service.min;
+  if(state.date<todayISO() || isSunday(state.date) || !fitsHours(start,dur)){
+    $("msg").textContent="Ese horario ya no es válido. Elige otro, por favor.";
+    state.time=""; renderSlots(); renderSummary(); return;
+  }
+  const cita = { id: Date.now()+"-"+Math.random().toString(36).slice(2,8), biz: state.biz,
+    service: state.service.name, duration: dur, pro: state.pro, date: state.date, time: state.time,
+    name: $("name").value.trim(), phone: $("phone").value.trim() };
+  const list = load();
+  if(slotTaken(list,cita.biz,cita.pro,cita.date,start,dur)){
+    $("msg").textContent="Ese horario se acaba de ocupar. Elige otro, por favor.";
+    state.time=""; renderSlots(); renderSummary(); return;
+  }
+  list.push(cita);
+  if(!save(list)){
+    $("msg").textContent="No se pudo guardar en este navegador (almacenamiento lleno o bloqueado).";
+    return;
+  }
+  const text = "Hola, soy "+cita.name+". Quiero reservar en "+BIZ[cita.biz].label+": "+cita.service+
+    " con "+cita.pro+" el "+fmtDate(cita.date)+" a las "+cita.time+". Mi teléfono: "+cita.phone+". (AgendaPro)";
+  $("waLink").href = "https://wa.me/"+BIZ_PHONE+"?text="+encodeURIComponent(text);
+  $("tgLink").href = "https://t.me/share/url?url="+encodeURIComponent(location.href)+
+    "&text="+encodeURIComponent(text);
+  $("confirmBox").style.display="flex";
+  $("msg").textContent="Reserva guardada. Toca WhatsApp o Telegram para enviar la confirmación al negocio.";
+  state.time="";
+  renderOwner(); renderSlots(); renderSummary();
+});
+setLayout("premium"); setBiz("barberia"); renderOwner();
+</script>
+</body>
+</html>
